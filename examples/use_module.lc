@@ -1,0 +1,7 @@
+imports, math_utils;
+
+start
+    a as integer is clamp, 150, 0, 100;
+    b as integer is math_utils.clamp, -5, 0, 100;
+    print Clamped values':' {a} and {b};
+end

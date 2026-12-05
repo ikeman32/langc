@@ -1,0 +1,14 @@
+start
+    function clamp;
+        params
+            val as integer,
+            lo as integer,
+            hi as integer,
+            returns integer;
+        body
+            if val < lo;
+                return lo;
+            or if val > hi;
+                return hi;
+            return val;
+end

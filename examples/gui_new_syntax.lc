@@ -1,0 +1,46 @@
+imports;
+    gui;
+    strings;
+
+start
+    function on_toggle_upper;
+        body
+            checked as bool is upper_chk.checked;
+            if checked;
+                status_lbl.text is Uppercase mode enabled.;
+            else;
+                status_lbl.text is Normal case mode.;
+
+    function on_preview;
+        body
+            heading as string is title_entry.text;
+            notes as string is notes_box.text;
+            checked as bool is upper_chk.checked;
+            if checked;
+                heading is strings.to_upper, heading;
+                notes is strings.to_upper, notes;
+            gui.message, win, {heading}, {notes};
+
+    function on_clear;
+        body
+            ok as bool is gui.confirm, win, Confirm Clear, Clear all notes'?';
+            if ok;
+                notes_box.text is '';
+                status_lbl.text is Notes cleared.;
+
+    gui.window, Notes Demo, 420, 280;
+        gui.vbox, 8;
+            gui.hbox, 6;
+                title_entry as gui.entry;
+                upper_chk as gui.checkbox, Uppercase;
+                    on_toggle, on_toggle_upper;
+            notes_box as gui.text_view, 400, 140;
+                text is Type multi-line notes here...;
+            gui.hbox, 6;
+                preview_btn as gui.button, Preview Dialog;
+                    on_click, on_preview;
+                clear_btn as gui.button, Clear Notes;
+                    on_click, on_clear;
+            status_lbl as gui.label, Ready.;
+        gui.run;
+end

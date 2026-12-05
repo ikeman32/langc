@@ -1,0 +1,24 @@
+# Build outputs & object files
+build/
+*.o
+*.a
+*.so
+*.out
+
+# Compiled example & test binaries
+hello
+gui_app
+a.out
+
+# Temporary compiler & test artifacts
+*.c.tmp
+*.log
+/tmp/
+
+# Editor & OS metadata
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store

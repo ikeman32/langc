@@ -1,0 +1,14 @@
+imports, math;
+
+start
+    p as float is math.pi;
+    hyp as float is math.sqrt, 3.0 * 3.0 + 4.0 * 4.0;
+    clamped as integer is math.clamp_int, 150, 0, 100;
+    print pi '=' {p} '|' hypot '=' {hyp} '|' clamped '=' {clamped};
+
+    try;
+        bad as float is math.sqrt, -1.0;
+        print {bad};
+    exception ValueError;
+        print Caught ValueError':' {error_message};
+end

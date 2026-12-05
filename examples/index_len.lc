@@ -1,0 +1,24 @@
+start
+    greeting as string is Hello',' world'!';
+    print Length of greeting':' {greeting.len};
+
+    scores as list is 10, 20, 30 as integer;
+    print Initial list length':' {scores.len};
+    print First item':' {scores.0};
+
+    # Mutate by index and read dynamically via loop index
+    scores.1 is 99;
+    loop i in 0 to scores.len;
+        print scores'['{i}']' '=' {scores.i};
+
+    # Safe out-of-bounds fallback with `get as`
+    fallback as integer is get as scores.10, -1;
+    print Safe out-of-bounds lookup':' {fallback};
+
+    # Catching IndexError with try / exception
+    try;
+        bad as integer is scores.99;
+        print {bad};
+    exception IndexError;
+        print Caught IndexError cleanly'!';
+end

@@ -1,0 +1,146 @@
+start
+    function pi;
+        params, returns float;
+        body
+            return rt_math_pi;
+
+    function e;
+        params, returns float;
+        body
+            return rt_math_e;
+
+    function abs_int;
+        params
+            x as integer,
+            returns integer;
+        body
+            return rt_math_abs_int, x;
+
+    function abs_float;
+        params
+            x as float,
+            returns float;
+        body
+            return rt_math_abs_float, x;
+
+    function min_int;
+        params
+            a as integer,
+            b as integer,
+            returns integer;
+        body
+            return rt_math_min_int, a, b;
+
+    function max_int;
+        params
+            a as integer,
+            b as integer,
+            returns integer;
+        body
+            return rt_math_max_int, a, b;
+
+    function clamp_int;
+        params
+            val as integer,
+            lo as integer,
+            hi as integer,
+            returns integer;
+        body
+            return rt_math_clamp_int, val, lo, hi;
+
+    function min_float;
+        params
+            a as float,
+            b as float,
+            returns float;
+        body
+            return rt_math_min_float, a, b;
+
+    function max_float;
+        params
+            a as float,
+            b as float,
+            returns float;
+        body
+            return rt_math_max_float, a, b;
+
+    function clamp_float;
+        params
+            val as float,
+            lo as float,
+            hi as float,
+            returns float;
+        body
+            return rt_math_clamp_float, val, lo, hi;
+
+    function sqrt;
+        params
+            x as float,
+            returns float;
+        body
+            return rt_math_sqrt, x;
+
+    function pow;
+        params
+            base as float,
+            exp_val as float,
+            returns float;
+        body
+            return rt_math_pow, base, exp_val;
+
+    function floor;
+        params
+            x as float,
+            returns float;
+        body
+            return rt_math_floor, x;
+
+    function ceil;
+        params
+            x as float,
+            returns float;
+        body
+            return rt_math_ceil, x;
+
+    function round;
+        params
+            x as float,
+            returns float;
+        body
+            return rt_math_round, x;
+
+    function sin;
+        params
+            x as float,
+            returns float;
+        body
+            return rt_math_sin, x;
+
+    function cos;
+        params
+            x as float,
+            returns float;
+        body
+            return rt_math_cos, x;
+
+    function tan;
+        params
+            x as float,
+            returns float;
+        body
+            return rt_math_tan, x;
+
+    function log;
+        params
+            x as float,
+            returns float;
+        body
+            return rt_math_log, x;
+
+    function exp;
+        params
+            x as float,
+            returns float;
+        body
+            return rt_math_exp, x;
+end

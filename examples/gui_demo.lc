@@ -1,0 +1,58 @@
+imports;
+    gui;
+    strings;
+
+start
+    win as integer is gui.window, langc GTK3 Notes Demo, 420, 280;
+    root as integer is gui.vbox, 8;
+    top_row as integer is gui.hbox, 6;
+    title_entry as integer is gui.entry;
+    upper_chk as integer is gui.checkbox, Uppercase;
+    notes_box as integer is gui.text_view, 400, 140;
+    btn_row as integer is gui.hbox, 6;
+    preview_btn as integer is gui.button, Preview Dialog;
+    clear_btn as integer is gui.button, Clear Notes;
+    status_lbl as integer is gui.label, Ready.;
+
+    gui.set_text, notes_box, Type multi-line notes here...;
+
+    function on_toggle_upper;
+        body
+            checked as bool is gui.get_checked, upper_chk;
+            if checked;
+                gui.set_text, status_lbl, Uppercase mode enabled.;
+            else;
+                gui.set_text, status_lbl, Normal case mode.;
+
+    function on_preview;
+        body
+            heading as string is gui.get_text, title_entry;
+            notes as string is gui.get_text, notes_box;
+            checked as bool is gui.get_checked, upper_chk;
+            if checked;
+                heading is strings.to_upper, heading;
+                notes is strings.to_upper, notes;
+            gui.message, win, {heading}, {notes};
+
+    function on_clear;
+        body
+            ok as bool is gui.confirm, win, Confirm Clear, Clear all notes'?';
+            if ok;
+                gui.set_text, notes_box, '';
+                gui.set_text, status_lbl, Notes cleared.;
+
+    gui.add, top_row, title_entry;
+    gui.add, top_row, upper_chk;
+    gui.add, root, top_row;
+    gui.add, root, notes_box;
+    gui.add, btn_row, preview_btn;
+    gui.add, btn_row, clear_btn;
+    gui.add, root, btn_row;
+    gui.add, root, status_lbl;
+    gui.add, win, root;
+
+    gui.on_toggle, upper_chk, on_toggle_upper;
+    gui.on_click, preview_btn, on_preview;
+    gui.on_click, clear_btn, on_clear;
+    gui.run, win;
+end

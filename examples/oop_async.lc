@@ -1,0 +1,21 @@
+imports, async;
+
+start
+    async function ping;
+        params
+            host as string,
+            delay as float,
+            returns string;
+        body
+            waiting async.sleep is delay;
+            return as string {host}':' OK;
+
+    custom_host as string is node';'c;
+
+    results as list of string is waiting async.gather
+        ping, node_a, 0.2;,
+        ping, custom_host, 0.1;
+
+    print
+        Gathered {results.len} responses'.';
+end

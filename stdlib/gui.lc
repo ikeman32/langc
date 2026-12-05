@@ -1,0 +1,137 @@
+start
+    function window;
+        params
+            title as string,
+            width as integer,
+            height as integer,
+            returns integer;
+        body
+            return rt_gui_window, title, width, height;
+
+    function vbox;
+        params
+            spacing as integer,
+            returns integer;
+        body
+            return rt_gui_vbox, spacing;
+
+    function hbox;
+        params
+            spacing as integer,
+            returns integer;
+        body
+            return rt_gui_hbox, spacing;
+
+    function label;
+        params
+            text as string,
+            returns integer;
+        body
+            return rt_gui_label, text;
+
+    function button;
+        params
+            text as string,
+            returns integer;
+        body
+            return rt_gui_button, text;
+
+    function entry;
+        params, returns integer;
+        body
+            return rt_gui_entry;
+
+    function checkbox;
+        params
+            text as string,
+            returns integer;
+        body
+            return rt_gui_checkbox, text;
+
+    function get_checked;
+        params
+            widget as integer,
+            returns bool;
+        body
+            return rt_gui_get_checked, widget;
+
+    function set_checked;
+        params
+            widget as integer,
+            checked as bool,
+            returns none;
+        body
+            rt_gui_set_checked, widget, checked;
+
+    function text_view;
+        params
+            width as integer,
+            height as integer,
+            returns integer;
+        body
+            return rt_gui_text_view, width, height;
+
+    function message;
+        params
+            parent as integer,
+            title as string,
+            text as string,
+            returns none;
+        body
+            rt_gui_message, parent, title, text;
+
+    function confirm;
+        params
+            parent as integer,
+            title as string,
+            text as string,
+            returns bool;
+        body
+            return rt_gui_confirm, parent, title, text;
+
+    function add;
+        params
+            container as integer,
+            child as integer,
+            returns none;
+        body
+            rt_gui_add, container, child;
+
+    function get_text;
+        params
+            widget as integer,
+            returns string;
+        body
+            return rt_gui_get_text, widget;
+
+    function set_text;
+        params
+            widget as integer,
+            text as string,
+            returns none;
+        body
+            rt_gui_set_text, widget, text;
+
+    function on_click;
+        params
+            widget as integer,
+            callback as object,
+            returns none;
+        body
+            rt_gui_on_click, widget, callback;
+
+    function on_toggle;
+        params
+            widget as integer,
+            callback as object,
+            returns none;
+        body
+            rt_gui_on_toggle, widget, callback;
+
+    function run;
+        params
+            win as integer,
+            returns none;
+        body
+            rt_gui_run, win;
+end

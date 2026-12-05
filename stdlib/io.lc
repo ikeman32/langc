@@ -1,0 +1,38 @@
+start
+    function file_exists;
+        params
+            path as string,
+            returns bool;
+        body
+            return rt_file_exists, path;
+
+    function read_text;
+        params
+            path as string,
+            returns string;
+        body
+            return rt_file_read, path;
+
+    function write_text;
+        params
+            path as string,
+            content as string,
+            returns bool;
+        body
+            return rt_file_write, path, content;
+
+    function append_text;
+        params
+            path as string,
+            content as string,
+            returns bool;
+        body
+            return rt_file_append, path, content;
+
+    function read_lines;
+        params
+            path as string,
+            returns list of string;
+        body
+            return rt_file_lines, path;
+end

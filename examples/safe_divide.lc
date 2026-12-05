@@ -1,0 +1,22 @@
+start
+    function safe_divide;
+        params
+            a as integer,
+            b as integer,
+            returns integer;
+        body
+            try;
+                result as integer is a \ b;
+                return result;
+            exception ZeroDivisionError;
+                print Cannot divide by zero'!';
+                return 0;
+
+    x as integer is safe_divide, 20, 4;
+    print
+        20 \ 4 '=' {x};
+
+    y as integer is safe_divide, 20, 0;
+    print
+        20 \ 0 '=' {y};
+end

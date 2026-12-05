@@ -1,0 +1,71 @@
+start
+    function to_upper;
+        params
+            text as string,
+            returns string;
+        body
+            return rt_str_upper, text;
+
+    function to_lower;
+        params
+            text as string,
+            returns string;
+        body
+            return rt_str_lower, text;
+
+    function trim;
+        params
+            text as string,
+            returns string;
+        body
+            return rt_str_trim, text;
+
+    function contains;
+        params
+            text as string,
+            sub as string,
+            returns bool;
+        body
+            return rt_str_contains, text, sub;
+
+    function starts_with;
+        params
+            text as string,
+            prefix as string,
+            returns bool;
+        body
+            return rt_str_starts_with, text, prefix;
+
+    function ends_with;
+        params
+            text as string,
+            suffix as string,
+            returns bool;
+        body
+            return rt_str_ends_with, text, suffix;
+
+    function replace;
+        params
+            text as string,
+            old_sub as string,
+            new_sub as string,
+            returns string;
+        body
+            return rt_str_replace, text, old_sub, new_sub;
+
+    function split;
+        params
+            text as string,
+            delim as string,
+            returns list of string;
+        body
+            return rt_str_split, text, delim;
+
+    function join;
+        params
+            items as list of string,
+            sep as string,
+            returns string;
+        body
+            return rt_str_join, items, sep;
+end

@@ -1,0 +1,24 @@
+start
+    function classify_temp;
+        params
+            reading as integer,
+            threshold as integer is 80,
+            returns string;
+        body
+            if reading >= threshold;
+                return as string ALERT;
+            return as string OK;
+
+    unit as string is Node';'01;
+    readings as list is 72, 85, 79, 91 as integer;
+    alerts as list is empty as integer;
+
+    loop temp in readings;
+        body
+            status as string is classify_temp, temp;
+            print
+                Unit {unit}':' {temp}F',' status {status};
+            if temp >= 80;
+                body
+                    append temp to alerts;
+end

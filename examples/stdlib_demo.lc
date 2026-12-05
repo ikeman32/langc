@@ -1,0 +1,36 @@
+imports;
+    strings;
+    io;
+
+start
+    raw as string is '   alpha,beta,gamma   ';
+    cleaned as string is strings.trim, raw;
+    upper as string is strings.to_upper, cleaned;
+    print Cleaned':' {cleaned} '|' Upper':' {upper};
+
+    if strings.contains, cleaned, beta;
+        print Contains beta':' True;
+
+    replaced as string is strings.replace, cleaned, beta, delta;
+    print Replaced':' {replaced};
+
+    parts as list of string is strings.split, cleaned, ',';
+    rejoined as string is strings.join, parts, ' -  ';
+    print Rejoined':' {rejoined};
+
+    path as string is '/'tmp'/'langc_stdlib_test.txt;
+    io.write_text, path, Line one'\n'Line two'\n';
+    io.append_text, path, Line three'\n';
+
+    if io.file_exists, path;
+        lines as list of string is io.read_lines, path;
+        print Read {lines.len} lines from {path}':' ;
+        loop line in lines;
+            print '  '- {line};
+
+    try;
+        missing as string is io.read_text, '/'tmp'/'does_not_exist_langc.txt;
+        print {missing};
+    exception IOError;
+        print Caught IOError for missing file':' {error_message};
+end

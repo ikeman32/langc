@@ -1,0 +1,7 @@
+start
+    user as string is input Enter your name':' ' ';
+    count as integer is input How many times to greet'?' ' ';
+
+    print
+        Hello {user}',' running {count} checks'.';
+end
