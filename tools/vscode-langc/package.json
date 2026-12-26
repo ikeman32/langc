@@ -1,8 +1,8 @@
 {
   "name": "langc-syntax",
   "displayName": "langc Syntax Highlighting",
-  "description": "Syntax highlighting for the langc programming language (.lc)",
-  "version": "0.1.0",
+  "description": "Syntax highlighting and snippets for the langc programming language (.lc)",
+  "version": "0.2.0",
   "publisher": "rafros",
   "engines": {
     "vscode": "^1.80.0"
@@ -24,6 +24,12 @@
         "language": "langc",
         "scopeName": "source.langc",
         "path": "./syntaxes/langc.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "langc",
+        "path": "./snippets/langc.json"
       }
     ]
   }

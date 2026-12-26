@@ -41,3 +41,14 @@ uninstall:
 
 clean:
 	rm -rf $(BUILD_DIR)
+
+VSCODE_EXT_DIR := tools/vscode-langc
+VSCODE_EXT_VSIX = $(shell python3 -c "import json; p=json.load(open('$(VSCODE_EXT_DIR)/package.json')); print(f'$(VSCODE_EXT_DIR)/{p[\"name\"]}-{p[\"version\"]}.vsix')")
+
+.PHONY: vscode-ext vscode-ext-install
+
+vscode-ext:
+	python3 $(VSCODE_EXT_DIR)/build_vsix.py
+
+vscode-ext-install: vscode-ext
+	code --install-extension $(VSCODE_EXT_VSIX) --force

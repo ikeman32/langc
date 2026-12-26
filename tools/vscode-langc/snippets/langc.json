@@ -1,0 +1,180 @@
+{
+  "Program Entry": {
+    "prefix": "start",
+    "body": [
+      "\"${1:Program description}\"",
+      "imports;",
+      "    ${2:strings};",
+      "",
+      "start",
+      "    ${0:print Hello, World!;}",
+      "end"
+    ],
+    "description": "Basic langc program skeleton with imports and start/end block"
+  },
+  "Function Definition": {
+    "prefix": "func",
+    "body": [
+      "function ${1:name};",
+      "    params;",
+      "        ${2:arg} as ${3|integer,float,string,bool,object|};",
+      "    returns as ${4|none,integer,float,string,bool,object|};",
+      "    body;",
+      "        ${0}",
+      "end"
+    ],
+    "description": "Define a langc function with params, returns, and body blocks"
+  },
+  "Variable Declaration": {
+    "prefix": "var",
+    "body": [
+      "${1:name} as ${2|integer,float,string,bool,object|} is ${3:value};"
+    ],
+    "description": "Declare a typed variable"
+  },
+  "If / Else Block": {
+    "prefix": "ifelse",
+    "body": [
+      "if ${1:condition};",
+      "    ${2}",
+      "else;",
+      "    ${0}",
+      "end"
+    ],
+    "description": "Indentation-scoped if/else statement"
+  },
+  "Range Loop": {
+    "prefix": "loop",
+    "body": [
+      "loop ${1:i} from ${2:0} to ${3:10} step ${4:1};",
+      "    ${0}",
+      "end"
+    ],
+    "description": "Numeric range loop"
+  },
+  "While Loop": {
+    "prefix": "while",
+    "body": [
+      "while ${1:condition};",
+      "    ${0}",
+      "end"
+    ],
+    "description": "While loop block"
+  },
+  "Select Statement": {
+    "prefix": "select",
+    "body": [
+      "select ${1:value};",
+      "    opt ${2:case1};",
+      "        ${3}",
+      "    default;",
+      "        ${0}",
+      "end"
+    ],
+    "description": "Multi-branch select/opt/default block"
+  },
+  "Try / Exception Block": {
+    "prefix": "try",
+    "body": [
+      "try;",
+      "    ${1}",
+      "exception ${2|ValueError,ZeroDivisionError,IOError,IndexError,RuntimeError|};",
+      "    ${0}",
+      "end"
+    ],
+    "description": "Structured try/exception error handling block"
+  },
+  "Print Statement": {
+    "prefix": "print",
+    "body": [
+      "print ${1:message};"
+    ],
+    "description": "Print a formatted message"
+  },
+  "Block Comment": {
+    "prefix": "comment",
+    "body": [
+      "\"\"",
+      "${1:Multi-line comment}",
+      "\"\""
+    ],
+    "description": "Multi-line double-quote comment block"
+  },
+  "GTK3 Window Skeleton": {
+    "prefix": "guiwin",
+    "body": [
+      "imports;",
+      "    gui;",
+      "",
+      "start",
+      "    ${1:win} as object is gui.window('${2:App Title}', ${3:640}, ${4:480});",
+      "    ${5:vbox} as object is gui.box('vertical', ${6:8});",
+      "    gui.add(${1:win}, ${5:vbox});",
+      "    ${0}",
+      "    gui.show(${1:win});",
+      "    gui.run();",
+      "end"
+    ],
+    "description": "Full GTK3 window skeleton with a root container and event loop"
+  },
+  "GTK3 Box Container": {
+    "prefix": "guibox",
+    "body": [
+      "${1:box} as object is gui.box('${2|vertical,horizontal|}', ${3:8});",
+      "gui.add(${4:win}, ${1:box});",
+      "${0}"
+    ],
+    "description": "Create a vertical or horizontal GTK3 box container"
+  },
+  "GTK3 Grid Container": {
+    "prefix": "guigrid",
+    "body": [
+      "${1:grid} as object is gui.grid(${2:6}, ${3:6});",
+      "gui.add(${4:win}, ${1:grid});",
+      "${0}"
+    ],
+    "description": "Create a GTK3 grid layout container with row and column spacing"
+  },
+  "GTK3 Button with Handler": {
+    "prefix": "guibtn",
+    "body": [
+      "function ${1:on_click};",
+      "    params;",
+      "    returns as none;",
+      "    body;",
+      "        ${2:print Clicked!;}",
+      "end",
+      "",
+      "${3:btn} as object is gui.button('${4:Click Me}', ${1:on_click});",
+      "gui.pack(${5:vbox}, ${3:btn});",
+      "${0}"
+    ],
+    "description": "Create a GTK3 button wired to a callback function"
+  },
+  "GTK3 Label": {
+    "prefix": "guilabel",
+    "body": [
+      "${1:lbl} as object is gui.label('${2:Label text}');",
+      "gui.pack(${3:vbox}, ${1:lbl});",
+      "${0}"
+    ],
+    "description": "Create a GTK3 text label and pack it into a container"
+  },
+  "GTK3 Text Entry": {
+    "prefix": "guientry",
+    "body": [
+      "${1:entry} as object is gui.entry('${2:Placeholder}');",
+      "gui.pack(${3:vbox}, ${1:entry});",
+      "${0}"
+    ],
+    "description": "Create a GTK3 single-line text input entry"
+  },
+  "GTK3 Message Dialog": {
+    "prefix": "guidialog",
+    "body": [
+      "gui.dialog('${1|info,warning,error,question|}', '${2:Title}', '${3:Message}');",
+      "${0}"
+    ],
+    "description": "Show a GTK3 modal message dialog"
+  }
+}
