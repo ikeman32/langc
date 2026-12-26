@@ -1,0 +1,96 @@
+{
+  "name": "langc",
+  "scopeName": "source.langc",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#interpolation" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#constants" },
+    { "include": "#modules" },
+    { "include": "#exceptions" },
+    { "include": "#numbers" },
+    { "include": "#operators" },
+    { "include": "#functions" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "name": "comment.block.langc", "begin": "\"\"", "end": "\"\"" },
+        { "name": "comment.line.double-quote.langc", "begin": "\"", "end": "\"|$" },
+        { "name": "comment.line.number-sign.langc", "match": "#.*$" }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.single.langc",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            { "name": "constant.character.escape.langc", "match": "''|\\\\[ntr\\\\]" }
+          ]
+        }
+      ]
+    },
+    "interpolation": {
+      "name": "meta.embedded.line.langc",
+      "begin": "\\{",
+      "end": "\\}",
+      "beginCaptures": { "0": { "name": "punctuation.section.interpolation.begin.langc" } },
+      "endCaptures": { "0": { "name": "punctuation.section.interpolation.end.langc" } },
+      "patterns": [
+        { "include": "#strings" },
+        { "include": "#numbers" },
+        { "include": "#operators" },
+        { "include": "#keywords" },
+        { "include": "#constants" }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.langc",
+          "match": "\\b(imports|start|end|if|else|loop|from|to|step|while|select|opt|default|break|continue|return|try|exception|raise|async|waiting)\\b"
+        },
+        {
+          "name": "keyword.declaration.langc",
+          "match": "\\b(function|params|returns|body|class|as|is|of|in|print|append)\\b"
+        },
+        {
+          "name": "keyword.operator.logical.langc",
+          "match": "\\b(and|or|not)\\b"
+        }
+      ]
+    },
+    "types": {
+      "name": "storage.type.langc",
+      "match": "\\b(integer|float|string|bool|object|list|dic|none)\\b"
+    },
+    "constants": {
+      "name": "constant.language.langc",
+      "match": "\\b(true|false|True|False|empty|win)\\b"
+    },
+    "modules": {
+      "name": "support.class.langc",
+      "match": "\\b(math|strings|io|gui)\\.(?=[a-zA-Z_][a-zA-Z0-9_]*)"
+    },
+    "exceptions": {
+      "name": "support.type.exception.langc",
+      "match": "\\b(ValueError|ZeroDivisionError|IOError|IndexError|RuntimeError)\\b"
+    },
+    "numbers": {
+      "name": "constant.numeric.langc",
+      "match": "\\b[0-9]+(\\.[0-9]+)?\\b"
+    },
+    "operators": {
+      "name": "keyword.operator.langc",
+      "match": "(==|!=|<=|>=|<|>|\\+|-|\\*|/|\\\\|%)"
+    },
+    "functions": {
+      "name": "entity.name.function.langc",
+      "match": "(?<=\\bfunction\\s+)[a-zA-Z_][a-zA-Z0-9_]*"
+    }
+  }
+}

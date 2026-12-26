@@ -1,0 +1,30 @@
+{
+  "name": "langc-syntax",
+  "displayName": "langc Syntax Highlighting",
+  "description": "Syntax highlighting for the langc programming language (.lc)",
+  "version": "0.1.0",
+  "publisher": "rafros",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "langc",
+        "aliases": ["langc", "LangC"],
+        "extensions": [".lc"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "langc",
+        "scopeName": "source.langc",
+        "path": "./syntaxes/langc.tmLanguage.json"
+      }
+    ]
+  }
+}
